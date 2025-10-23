@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: content">
+<body>
+<h2>Painel Administrativo - Carros</h2>
+<p><a th:href="@{/admin/carros/novo}">➕ Novo Carro</a></p>
+
+<table>
+  <thead><tr><th>Nome</th><th>Marca</th><th>Ano</th><th>Preço</th><th>Ações</th></tr></thead>
+  <tbody>
+    <tr th:each="c : ${carros}">
+      <td th:text="${c.nome}"></td>
+      <td th:text="${c.marca}"></td>
+      <td th:text="${c.ano}"></td>
+      <td th:text="${c.preco}"></td>
+      <td>
+        <a th:href="@{'/admin/carros/' + ${c.id} + '/editar'}">Editar</a>
+        <form th:action="@{'/admin/carros/' + ${c.id} + '/excluir'}" method="post" style="display:inline;">
+          <button type="submit">Excluir</button>
+        </form>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</body>
+</html>

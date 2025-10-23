@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: content">
+<body>
+<article th:if="${carro != null}">
+  <h2 th:text="${carro.nome}">Nome</h2>
+  <img th:src="${carro.imagemUrl}" alt="Imagem" style="max-width:400px"/>
+  <p><strong>Marca:</strong> <span th:text="${carro.marca}"></span></p>
+  <p><strong>Ano:</strong> <span th:text="${carro.ano}"></span></p>
+  <p><strong>Preço:</strong> R$ <span th:text="${carro.preco}"></span></p>
+  <p th:text="${carro.descricao}"></p>
+</article>
+</body>
+</html>

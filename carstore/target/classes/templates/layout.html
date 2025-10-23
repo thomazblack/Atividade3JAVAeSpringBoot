@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Car Store</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 960px; }
+    header, nav, main, footer { margin-bottom: 1rem; }
+    nav a { text-decoration: none; margin-right: 10px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border-bottom: 1px solid #ddd; padding: .5rem; text-align: left; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>🚗 Car Store</h1>
+  <nav>
+    <a th:href="@{/}">Início</a>
+    <a th:href="@{/admin/carros}">Admin</a>
+    <a th:href="@{/login}">Login</a>
+  </nav>
+  <hr>
+</header>
+
+<main>
+  <h2>Exemplo de layout</h2>
+  <p>Este arquivo serve apenas como referência visual.</p>
+</main>
+
+<footer>
+  <hr>
+  <small>&copy; <span th:text="${#temporals.createNow().year}"></span> Car Store</small>
+</footer>
+</body>
+</html>

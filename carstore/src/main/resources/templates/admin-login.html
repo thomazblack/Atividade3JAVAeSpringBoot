@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Administrativo</title>
+</head>
+<body>
+<header>
+  <h1>Login - Car Store</h1>
+  <hr>
+</header>
+
+<main>
+  <form method="post" th:action="@{/login}">
+    <div>
+      <label>Usuário:</label><br>
+      <input type="text" name="username" value="admin">
+    </div>
+    <div>
+      <label>Senha:</label><br>
+      <input type="password" name="password" value="1234">
+    </div>
+    <br>
+    <button type="submit">Entrar</button>
+  </form>
+</main>
+
+<footer>
+  <hr>
+  <small>&copy; <span th:text="${#temporals.createNow().year}"></span> Car Store</small>
+</footer>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: content">
+<body>
+<h2>Login Administrativo</h2>
+<form method="post" th:action="@{/login}">
+  <label>Usuário: <input type="text" name="username" value="admin"/></label><br/>
+  <label>Senha: <input type="password" name="password" value="1234"/></label><br/>
+  <button type="submit">Entrar</button>
+</form>
+</body>
+</html>

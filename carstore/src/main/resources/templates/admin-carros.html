@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Painel Admin - Carros</title>
+</head>
+<body>
+<header>
+  <h1>Gerenciar Carros</h1>
+  <nav>
+    <a th:href="@{/}">Início</a> |
+    <a th:href="@{/admin/carros/novo}">Novo Carro</a> |
+    <a th:href="@{/logout}">Sair</a>
+  </nav>
+  <hr>
+</header>
+
+<main>
+  <table>
+    <thead>
+      <tr>
+        <th>Nome</th><th>Marca</th><th>Ano</th><th>Preço</th><th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="c : ${carros}">
+        <td th:text="${c.nome}">nome</td>
+        <td th:text="${c.marca}">marca</td>
+        <td th:text="${c.ano}">ano</td>
+        <td th:text="${c.preco}">preço</td>
+        <td>
+          <a th:href="@{'/admin/carros/' + ${c.id} + '/editar'}">Editar</a> |
+          <form th:action="@{'/admin/carros/' + ${c.id} + '/excluir'}" method="post" style="display:inline">
+            <button type="submit">Excluir</button>
+          </form>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+
+<footer>
+  <hr>
+  <small>&copy; <span th:text="${#temporals.createNow().year}"></span> Car Store</small>
+</footer>
+</body>
+</html>

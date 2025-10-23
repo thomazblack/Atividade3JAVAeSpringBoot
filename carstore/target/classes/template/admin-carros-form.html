@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: content">
+<body>
+<h2 th:text="${carro.id} != null ? 'Editar Carro' : 'Novo Carro'">Form</h2>
+
+<form th:action="@{/admin/carros}" method="post" th:object="${carro}">
+  <input type="hidden" th:field="*{id}"/>
+
+  <label>Nome: <input type="text" th:field="*{nome}"/></label><br/>
+  <label>Marca: <input type="text" th:field="*{marca}"/></label><br/>
+  <label>Ano: <input type="number" th:field="*{ano}"/></label><br/>
+  <label>Preço: <input type="number" step="0.01" th:field="*{preco}"/></label><br/>
+  <label>Imagem URL: <input type="text" th:field="*{imagemUrl}"/></label><br/>
+  <label>Descrição: <textarea rows="4" th:field="*{descricao}"></textarea></label><br/>
+
+  <div th:if="${#fields.hasErrors('*')}">
+    <p style="color:red;">Erros:</p>
+    <ul><li th:each="e : ${#fields.errors('*')}" th:text="${e}"></li></ul>
+  </div>
+
+  <button type="submit">Salvar</button>
+  <a th:href="@{/admin/carros}">Cancelar</a>
+</form>
+</body>
+</html>

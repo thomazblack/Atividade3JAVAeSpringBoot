@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Detalhe do Carro</title>
+</head>
+<body>
+<header>
+  <h1 th:text="${carro.nome}">Carro</h1>
+  <a th:href="@{/}">Voltar</a>
+  <hr>
+</header>
+
+<main>
+  <p><b>Marca:</b> <span th:text="${carro.marca}"></span></p>
+  <p><b>Ano:</b> <span th:text="${carro.ano}"></span></p>
+  <p><b>Preço:</b> R$ <span th:text="${carro.preco}"></span></p>
+  <p th:text="${carro.descricao}"></p>
+</main>
+
+<footer>
+  <hr>
+  <small>&copy; <span th:text="${#temporals.createNow().year}"></span> Car Store</small>
+</footer>
+</body>
+</html>
